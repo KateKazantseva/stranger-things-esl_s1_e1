@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stranger Things ESL Course</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Courier New', monospace;
+    background: #0a0a0a;
+    color: #e0e0e0;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 50%, rgba(231, 29, 54, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(231, 29, 54, 0.05) 0%, transparent 50%);
+    z-index: -1;
+    animation: pulse 8s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+  }
+
+  header {
+    text-align: center;
+    padding: 60px 20px 40px;
+    border-bottom: 2px solid #e71d36;
+    background: linear-gradient(180deg, #1a0a0a 0%, #0a0a0a 100%);
+  }
+
+  .logo {
+    font-family: 'Georgia', serif;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    color: #e71d36;
+    text-shadow: 
+      0 0 10px #e71d36,
+      0 0 20px #e71d36,
+      0 0 40px #ff1a3d,
+      0 0 80px #ff1a3d;
+    letter-spacing: 4px;
+    font-weight: bold;
+    animation: flicker 3s infinite alternate;
+  }
+
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    92% { opacity: 1; }
+    93% { opacity: 0.8; }
+    94% { opacity: 1; }
+    96% { opacity: 0.9; }
+  }
+
+  .subtitle {
+    color: #888;
+    margin-top: 15px;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .episode-title {
+    color: #e71d36;
+    font-family: 'Georgia', serif;
+    font-size: 1.5rem;
+    margin-top: 20px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(231, 29, 54, 0.5);
+  }
+
+  .course-info {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #141414;
+    border: 1px solid #333;
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  .course-info h2 {
+    color: #e71d36;
+    margin-bottom: 15px;
+    font-family: 'Georgia', serif;
+  }
+
+  .course-info p {
+    color: #aaa;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-value {
+    font-size: 2rem;
+    color: #e71d36;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(231, 29, 54, 0.5);
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 5px;
+  }
+
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+  }
+
+  .section-title {
+    font-family: 'Georgia', serif;
+    font-size: 1.8rem;
+    color: #e71d36;
+    text-shadow: 0 0 10px rgba(231, 29, 54, 0.5);
+    margin-bottom: 30px;
+    text-align: center;
+    letter-spacing: 2px;
+  }
+
+  .lessons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 30px;
+  }
+
+  .lesson-card {
+    background: linear-gradient(145deg, #1a1a1a 0%, #0f0f0f 100%);
+    border: 2px solid #333;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.3s;
+    position: relative;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .lesson-card:hover {
+    border-color: #e71d36;
+    transform: translateY(-6px);
+    box-shadow: 0 15px 40px rgba(231, 29, 54, 0.3);
+  }
+
+  .lesson-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 2px solid #e71d36;
+    transition: transform 0.5s;
+  }
+
+  .lesson-card:hover .lesson-image {
+    transform: scale(1.05);
+  }
+
+  .lesson-content {
+    padding: 20px;
+    position: relative;
+  }
+
+  .lesson-number {
+    position: absolute;
+    top: -20px;
+    right: 20px;
+    background: #e71d36;
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 40px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0 0 15px rgba(231, 29, 54, 0.5);
+    border: 3px solid #1a1a1a;
+  }
+
+  .lesson-title {
+    font-family: 'Georgia', serif;
+    font-size: 1.3rem;
+    color: #e71d36;
+    margin-bottom: 12px;
+    line-height: 1.3;
+    padding-right: 50px;
+  }
+
+  .lesson-desc {
+    color: #aaa;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 15px;
+  }
+
+  .lesson-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid #333;
+    font-size: 0.8rem;
+    color: #666;
+  }
+
+  .lesson-level {
+    background: #2a1a1a;
+    color: #ff6b6b;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+  }
+
+  .lesson-arrow {
+    color: #e71d36;
+    font-size: 1.2rem;
+    transition: transform 0.3s;
+  }
+
+  .lesson-card:hover .lesson-arrow {
+    transform: translateX(5px);
+  }
+
+  .completed-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #4caf50;
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+    z-index: 10;
+    border: 2px solid #1a1a1a;
+  }
+
+  .progress-section {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #141414;
+    border: 1px solid #333;
+    border-radius: 8px;
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    color: #888;
+    font-size: 0.9rem;
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #222;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #e71d36, #ff1a3d);
+    transition: width 0.5s;
+    box-shadow: 0 0 10px rgba(231, 29, 54, 0.5);
+  }
+
+  .reset-btn {
+    margin-top: 15px;
+    background: transparent;
+    border: 1px solid #555;
+    color: #888;
+    padding: 6px 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.75rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+
+  .reset-btn:hover {
+    border-color: #e71d36;
+    color: #e71d36;
+  }
+
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 1px solid #333;
+    color: #666;
+    font-size: 0.85rem;
+    margin-top: 40px;
+  }
+
+  @media (max-width: 768px) {
+    .lessons-grid {
+      grid-template-columns: 1fr;
+    }
+    .stats {
+      gap: 20px;
+    }
+    .lesson-image {
+      height: 180px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">STRANGER THINGS</div>
+  <div class="subtitle">Interactive ESL Course • Level A2-B1 • Grade 6</div>
+  <div class="episode-title">Episode 1: The Vanishing of Will Byers</div>
+</header>
+
+<div class="course-info">
+  <h2>Welcome to the Upside Down</h2>
+  <p>Learn English through the world of Stranger Things! This course contains 7 interactive lessons based on real scenes from the show.</p>
+  <p>Each lesson includes vocabulary, key phrases, slang, video, and practice tasks.</p>
+  <div class="stats">
+    <div class="stat-item">
+      <div class="stat-value">7</div>
+      <div class="stat-label">Scenes</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">50+</div>
+      <div class="stat-label">New Words</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">4</div>
+      <div class="stat-label">Tasks Each</div>
+    </div>
+  </div>
+</div>
+
+<div class="progress-section">
+  <div class="progress-header">
+    <span>Your Progress</span>
+    <span id="progressText">0 / 7 scenes completed</span>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+  </div>
+  <button class="reset-btn" onclick="resetProgress()">Reset Progress</button>
+</div>
+
+<main>
+  <h2 class="section-title">🎬 Episode Scenes</h2>
+  <div class="lessons-grid" id="lessonsGrid"></div>
+</main>
+
+<footer>
+  <p>Created for ESL learners • Stranger Things © Netflix • Educational use only</p>
+</footer>
+
+<script>
+const lessons = [
+  {
+    id: 1,
+    title: "The Demogorgon",
+    desc: "The boys play D&D. Lucas wants Will to cast Fireball, but Will rolls a seven. The Demogorgon gets him. Then Karen interrupts the game.",
+    file: "lesson1.html",
+    image: "images/lesson1.jpg",
+    level: "A2-B1",
+    topics: "D&D Vocabulary • Action Verbs • Teen Slang"
+  },
+  {
+    id: 2,
+    title: "The Vanishing of Will Byers",
+    desc: "Joyce can't find Will. Jonathan was working late. Joyce calls Karen — Will left after 8:00. At school, bullies tease Dustin.",
+    file: "lesson2.html",
+    image: "images/lesson2.jpg",
+    level: "A2-B1",
+    topics: "Home Vocabulary • Key Phrases • Emotions"
+  },
+  {
+    id: 3,
+    title: "Nancy & Steve / The Police Station",
+    desc: "Nancy and Steve make plans. Joyce begs Hopper to find Will. Scientists discover a strange hole in Hawkins Lab.",
+    file: "lesson3.html",
+    image: "images/lesson3.jpg",
+    level: "A2-B1",
+    topics: "Teen Dialogue • Police Vocabulary • Lab Terms"
+  },
+  {
+    id: 4,
+    title: "The AV Club & Mirkwood",
+    desc: "The boys get a new radio. Hopper finds Will's bike. Joyce tries to call Lonnie. Benny feeds the mysterious girl.",
+    file: "lesson4.html",
+    image: "images/lesson4.jpg",
+    level: "A2-B1",
+    topics: "School Life • Radio Terms • Family Drama"
+  },
+  {
+    id: 5,
+    title: "Eleven & The Search",
+    desc: "Benny discovers Eleven's tattoo. Hopper finds Will's bike on Mirkwood. Joyce argues with Cynthia. A search party is organized.",
+    file: "lesson5.html",
+    image: "images/lesson5.jpg",
+    level: "A2-B1",
+    topics: "Mystery Vocabulary • Search Terms • Emotions"
+  },
+  {
+    id: 6,
+    title: "House Arrest",
+    desc: "Mike argues with Karen. Nancy fights with her family. Hopper's secret is revealed. Connie Frazier kills Benny. Eleven escapes.",
+    file: "lesson6.html",
+    image: "images/lesson6.jpg",
+    level: "A2-B1",
+    topics: "Family Conflict • Radio Talk • Dark Slang"
+  },
+  {
+    id: 7,
+    title: "The Phone Call",
+    desc: "Joyce receives a terrifying phone call from Will. The boys search the woods. Dustin wants to turn back. They meet Eleven.",
+    file: "lesson7.html",
+    image: "images/lesson7.jpg",
+    level: "A2-B1",
+    topics: "Fear Vocabulary • Phone Phrases • Friendship"
+  }
+];
+
+function loadProgress() {
+  const saved = localStorage.getItem('st-progress');
+  return saved ? JSON.parse(saved) : [];
+}
+
+function saveProgress(completed) {
+  localStorage.setItem('st-progress', JSON.stringify(completed));
+}
+
+function markLessonComplete(lessonId) {
+  const completed = loadProgress();
+  if (!completed.includes(lessonId)) {
+    completed.push(lessonId);
+    saveProgress(completed);
+    updateProgressDisplay();
+    renderLessons();
+  }
+}
+
+function resetProgress() {
+  if (confirm('Reset all progress?')) {
+    localStorage.removeItem('st-progress');
+    updateProgressDisplay();
+    renderLessons();
+  }
+}
+
+function updateProgressDisplay() {
+  const completed = loadProgress();
+  const percent = (completed.length / lessons.length) * 100;
+  document.getElementById('progressFill').style.width = percent + '%';
+  document.getElementById('progressText').textContent = `${completed.length} / ${lessons.length} scenes completed`;
+}
+
+function renderLessons() {
+  const grid = document.getElementById('lessonsGrid');
+  const completed = loadProgress();
+  
+  grid.innerHTML = lessons.map(lesson => {
+    const isCompleted = completed.includes(lesson.id);
+    return `
+      <a href="${lesson.file}" class="lesson-card" onclick="markLessonComplete(${lesson.id})">
+        ${isCompleted ? '<div class="completed-badge">✓</div>' : ''}
+        <img src="${lesson.image}" alt="${lesson.title}" class="lesson-image" onerror="this.style.display='none'">
+        <div class="lesson-content">
+          <div class="lesson-number">${lesson.id}</div>
+          <div class="lesson-title">${lesson.title}</div>
+          <div class="lesson-desc">${lesson.desc}</div>
+          <div class="lesson-meta">
+            <span class="lesson-level">${lesson.topics}</span>
+            <span class="lesson-arrow">→</span>
+          </div>
+        </div>
+      </a>
+    `;
+  }).join('');
+}
+
+const urlParams = new URLSearchParams(window.location.search);
+const fromLesson = urlParams.get('from');
+if (fromLesson) {
+  markLessonComplete(parseInt(fromLesson));
+}
+
+renderLessons();
+updateProgressDisplay();
+</script>
+
+</body>
+</html>
+
